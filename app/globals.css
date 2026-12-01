@@ -1,5 +1,22 @@
 @import "tailwindcss";
 @import "./styles/legacy.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --dq-dark-bg: #0f1714;
+  --dq-dark-surface: #121c19;
+  --dq-dark-card: #1a2422;
+  --dq-dark-badge-green-bg: rgba(0, 108, 85, 0.28);
+  --dq-dark-badge-green-fg: #6ee7b7;
+  --dq-dark-badge-gold-bg: rgba(201, 162, 39, 0.24);
+  --dq-dark-badge-gold-fg: #fcd34d;
+  --dq-dark-ring-green: rgba(0, 108, 85, 0.35);
+  --dq-dark-ring-gold: rgba(201, 162, 39, 0.32);
+  --dq-dark-border-subtle: rgba(255, 255, 255, 0.14);
+  --dq-dark-border-input: rgba(255, 255, 255, 0.28);
+  --dq-dark-text-strong: #f3f4f6;
+  --dq-dark-text-muted: #9ca3af;
+}
 
 @theme {
   --color-dq-green: #006c55;
@@ -148,9 +165,32 @@
   .parity-news > div > div:nth-of-type(2) { margin-top: 2rem; }
 }
 
-/* Match legacy -lt dark surfaces for the migrated -light token names. */
-html.dark .bg-dq-green-light { background-color: rgba(0, 108, 85, 0.22) !important; }
-html.dark .bg-dq-gold-light { background-color: rgba(201, 162, 39, 0.22) !important; }
+/* Match legacy -lt dark surfaces and ensure WCAG AA badge contrast. */
+html.dark .bg-dq-green-light { background-color: var(--dq-dark-badge-green-bg) !important; }
+html.dark .bg-dq-gold-light { background-color: var(--dq-dark-badge-gold-bg) !important; }
+html.dark .bg-dq-green-light.text-dq-green { color: var(--dq-dark-badge-green-fg) !important; }
+html.dark .bg-dq-gold-light.text-dq-gold { color: var(--dq-dark-badge-gold-fg) !important; }
+html.dark .ring-dq-green-light { --tw-ring-color: var(--dq-dark-ring-green); }
+html.dark .ring-dq-gold-light { --tw-ring-color: var(--dq-dark-ring-gold); }
+
+/* Keep cards/fact boxes inside dark bg-white sections distinct from the section surface. */
+html.dark section.bg-white [class*="bg-dq-ivory"]:not(section):not(body) {
+  background-color: var(--dq-dark-surface) !important;
+  border: 1px solid var(--dq-dark-border-subtle);
+}
+
+/* Keep secondary page cards and form controls legible under dark mode. */
+html.dark .dq-dark-card {
+  border-color: var(--dq-dark-border-subtle);
+}
+html.dark .dq-form-control {
+  background-color: var(--dq-dark-bg) !important;
+  color: var(--dq-dark-text-strong) !important;
+  border-color: var(--dq-dark-border-input) !important;
+}
+html.dark .dq-form-control::placeholder {
+  color: var(--dq-dark-text-muted) !important;
+}
 
 /* Section navigation needs dark hover surfaces and text above legacy overrides. */
 html.dark main nav [class~="hover:bg-dq-green-light"]:hover {

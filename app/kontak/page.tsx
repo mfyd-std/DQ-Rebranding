@@ -23,7 +23,7 @@ type ContactCardProps = {
 
 function ContactCard({ title, children, icon }: ContactCardProps) {
   return (
-    <div className="flex items-start gap-4 rounded-xl border border-dq-green/10 bg-white p-5 shadow-card">
+    <div className="dq-dark-card flex items-start gap-4 rounded-xl border border-dq-green/10 bg-white p-5 shadow-card">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-dq-green-light text-dq-green" aria-hidden="true">
         {icon}
       </div>
