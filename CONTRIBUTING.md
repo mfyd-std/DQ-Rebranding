@@ -19,7 +19,7 @@ Node 22 or newer. No environment file is needed: see `.env.example`.
 
 ```bash
 npm run lint         # eslint, zero warnings allowed
-npm run build        # must prerender 17/17 routes
+npm run build        # must prerender 19/19 routes (including /robots.txt and /sitemap.xml)
 ```
 
 There is no test suite. If you touch UI, check 375px, 768px and 1440px by hand.
