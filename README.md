@@ -44,7 +44,7 @@ docs/                project documentation
 legacy/              the original static site, kept for parity reference
 ```
 
-Start with `docs/PROJECT_STATUS.md` for current state, `docs/RELEASE.md` for deploy history, and `legacy/README.md` for how the old files map to the new tree.
+Start with `docs/PROJECT_STATUS.md` for current state, `docs/RELEASE.md` for deploy verification, `docs/HANDOVER.md` for Phase 1 transfer and DNS cutover, and `legacy/README.md` for how the old files map to the new tree.
 
 ## Development
 
@@ -57,9 +57,7 @@ npm run build        # must pass before any commit that touches UI
 
 ## Environment and secrets
 
-The site needs no environment variables: nothing in the code reads `process.env`,
-every page is prerendered, and a clean clone builds without an `.env` file.
-`.env.example` records that, plus the rule for adding a variable later.
+A clean clone builds without an `.env` file. Staging builds default `/robots.txt` to `Disallow: /` until `NEXT_PUBLIC_ALLOW_INDEXING=true` is set in Netlify environment variables at custom domain cutover (see `.env.example` and `docs/HANDOVER.md`).
 
 Real values never go in git. `.env*` is gitignored except `.env.example`, and the
 history was audited on 16 November 2026 with no credential found in any commit.
@@ -76,4 +74,4 @@ the secret policy in full.
 
 ## Status
 
-All pages are live. Current work is mobile parity and visual QA, tracked in `docs/PROJECT_STATUS.md` and the pull request history.
+Phase 1 static Next.js build is live and verified on `https://dq-rebranding.netlify.app`, tracked in `docs/PROJECT_STATUS.md`, `docs/RELEASE.md`, and `docs/HANDOVER.md`.

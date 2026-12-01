@@ -2,38 +2,29 @@
 
 ## Scope
 
-Owner approved latest UI and section spacing on 2026-11-16. Preserve approved geometry. CMS is a separate future phase and is not a release completion requirement. Current release goal is replacing legacy on existing Netlify site dq-rebranding.
+Phase 1 delivers the static Next.js 15 App Router website (`mfyd-std/DQ-Rebranding`) replacing the legacy static HTML site while preserving approved visual design and geometry. See `GLOSSARY.md` and `docs/adr/0001-phase-1-static-nextjs-scope.md` for Phase 1 vs Phase 2 boundaries (CMS, database, and editorial auth belong to Phase 2).
 
 ## Verification
 
-Final local lint, production build with type validation, git diff --check, and npm audit --omit=dev passed. Production audit: zero vulnerabilities. Full dependency audit retains six moderate tooling findings in the typescript-eslint/minimatch chain. No force fixes or Next major upgrade. Next ESLint plugin detection warning remains non-fatal.
-
-Source review identified a homepage category filter restricted to first three items; category filtering now uses available source posts capped at three, preserving initial layout. Program contact CTA now uses /kontak rather than nonexistent /#kontak. Phone links use the number already displayed in approved source. No screenshots or automated interaction testing, per owner instruction.
-
-Three article entries contain legacy listing excerpts rather than full bodies; no new factual paragraphs invented. Full editorial content and CMS are future content work, not claims of completed article authoring.
+- `npm run lint` passes with zero warnings (`eslint . --max-warnings=0`). Note: Next.js emits a non-fatal build notice that `@next/eslint-plugin-next` is not directly wired in flat ESLint config.
+- `npm run build` prerenders 19/19 static/SSG routes (`/`, `/tentang`, `/program`, `/dq3`, `/jelajahi`, `/blog`, 7 `/blog/[slug]` articles, `/kontak`, `/robots.txt`, `/sitemap.xml`, `/_not-found`).
+- `npm audit --omit=dev` reports 0 production vulnerabilities. Full dev dependency audit retains non-runtime moderate findings in the ESLint/typescript-eslint toolchain.
+- Phase 1 closure PR #18 (`b855628`) closed issues `#10` through `#16`:
+  - Verified dialable `tel:` links on footer and `/kontak` without masking.
+  - Optional email appended to `/kontak` WhatsApp payload only when filled.
+  - Populated all 7 news articles with verified official Daar el-Qolam 3 news content and centralized WhatsApp share link generation (`lib/site.ts`).
+  - Activated interactive `/blog` category filter (`Semua`, `Akademik`, `Prestasi`, `Kegiatan`) and route metadata without serializing article bodies into the client bundle.
+  - Audited and unified `.dark` mode contrast across secondary pages via CSS custom properties in `app/globals.css`.
+  - Added launch SEO defaults (`app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`, SVG favicon, and `.env.example` documenting `NEXT_PUBLIC_ALLOW_INDEXING`).
 
 ## Deployment
 
-Existing site ID: dae763d0-d373-49b0-898a-19af10ce1d5b.
-Production URL: https://dq-rebranding.netlify.app/.
-Previous legacy deployment ID: 69f968b45bd75100083167ac.
-Previous legacy commit: e3b251709de95065a32a1970c38201684c7f196d.
+- Existing Netlify site ID: `dae763d0-d373-49b0-898a-19af10ce1d5b`
+- Production URL: `https://dq-rebranding.netlify.app/`
+- Verified production deploy (`6b0e7c58f5b8865047db6eea`) matches `origin/main` `b8556281cdacf2191320cc96af4c391a4d09956c`.
+- `netlify.toml` sets `npm run build`, `.next` publish directory, `NODE_VERSION = "22"`, `@netlify/plugin-nextjs`, and 10 legacy `301` redirects.
+- Rollback: restore a previous published deployment from Netlify Deploys if live verification fails. Do not delete the `legacy/` archive.
 
-netlify.toml sets npm run build and .next output; Netlify Next.js runtime handles application routes and images. Legacy page URLs redirect to migrated routes. Do not publish repository root as static output.
+## Cutover & Handover
 
-Release sequence: commit scoped migration corrections, push feature branch, open and merge PR after review, deploy exact merged revision, verify public HTML/CSS/images/routes and deployment SHA before declaring production complete.
-
-Rollback: restore previous published deployment from Netlify Deploys if live verification fails. Do not delete historic legacy source or prior deployment.
-
-## Development
-
-npm ci
-npm run lint
-npm run build
-npm run start
-
-Local article content: app/blog/blog-data.ts. Page content remains in existing route files. No CMS/database/admin service is deployed.
-
-## Release status
-
-Candidate prepared; publication must be verified separately. This file is not proof that production has been updated.
+See `docs/HANDOVER.md` for repository/Netlify ownership transfer steps, custom domain DNS configuration for `daarelqolam.ac.id`, and activating `NEXT_PUBLIC_ALLOW_INDEXING=true` at go-live.
