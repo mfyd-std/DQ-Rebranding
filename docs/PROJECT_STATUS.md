@@ -1,14 +1,12 @@
 # Project Status
 
 project: DQ-Rebranding
-phase: Gate 4 final QA passed under D-013
-status_gate2: LULUS QA - docs/QA/GATE2-docs-qa.md
-status_gate4: LULUS QA - docs/QA/GATE4-FINAL.md (main 4ea6b3c2c2bbe414304f1d02cb7b51140cd5e1a3; D-013)
+phase: Phase 1 closure complete; ready for final settlement and handover
+production_commit: b8556281cdacf2191320cc96af4c391a4d09956c
+production_deploy_id: 6b0e7c58f5b8865047db6eea
+production_url: https://dq-rebranding.netlify.app
 owner: mfyd
-blocker: none under D-013
-next_action: review 8 npm vulnerabilities and ESLint plugin warning; decide staging/release approval separately.
-baseline_commit: e3b2517
-baseline_branch: main
-working_tree: tidak bersih sejak baseline
+blocker: none technically; awaiting final settlement and client IT DNS cutover
+next_action: transfer GitHub/Netlify access after settlement; enable NEXT_PUBLIC_ALLOW_INDEXING=true upon daarelqolam.ac.id cutover
 remote: mfyd-std/DQ-Rebranding
-first_legacy_page: index.html
+handover_guide: docs/HANDOVER.md
