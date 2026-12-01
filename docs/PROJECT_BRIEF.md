@@ -30,8 +30,8 @@ The Next.js rewrite solves three concrete problems:
 
 ## Scope as shipped
 
-Seven routes plus article pages, all statically prerendered (17 prerendered
-paths in a production build):
+Seven routes plus article pages and launch SEO metadata routes, all statically
+prerendered (19 prerendered paths in a production build):
 
 | Route | Content |
 |---|---|
@@ -40,8 +40,9 @@ paths in a production build):
 | `/program` | Program Reguler (DQ Pusat), Excellent Class (DQ 2), International (DQ 3), Dirasah Islamiyyah (DQ 4) |
 | `/dq3` | Dza'Izza campus, international program |
 | `/jelajahi` | Facilities, Islamic life, extracurriculars, dormitory |
-| `/blog`, `/blog/[slug]` | News and activities, four published posts, statically generated per slug |
+| `/blog`, `/blog/[slug]` | News and activities, seven published posts, statically generated per slug |
 | `/kontak` | Contact details, location, WhatsApp entry point |
+| `/robots.txt`, `/sitemap.xml` | Build-time indexing gate (`NEXT_PUBLIC_ALLOW_INDEXING`) and static sitemap |
 
 Legacy inbound URLs (`/index.html`, `/berita-paskibraka.html`, and so on) return
 301 to the matching route. Thirteen redirect rules live in `netlify.toml`.
@@ -95,8 +96,8 @@ by `prefers-color-scheme`.
 
 ## Known gaps
 
-- Dark-mode text contrast has been audited on the header and the mobile menu
-  only. Card and body copy on the secondary pages is not audited yet.
+- Dark-mode contrast has been audited on header, mobile menu, and secondary pages (`/tentang`, `/program`, `/dq3`, `/jelajahi`, `/blog`, `/blog/[slug]`, `/kontak`) under `.dark`. Existing light/hero brand gold accents (`#C9A227` on `#006C55` and white on `#C9A227`) are preserved for legacy brand parity.
+- Physical iOS/Android hardware verification is pending final Deploy Preview QA.
 - The history was rewritten on 16 November 2026 to drop the large binaries it
   used to carry. `.git` went from 528 MB to about 117 MB and every commit SHA
   changed. `docs/HISTORY/sha-remap-2026-11-16.md` maps old SHAs to new ones and
