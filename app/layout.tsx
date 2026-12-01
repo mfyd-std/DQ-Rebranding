@@ -34,10 +34,40 @@ const amiri = Amiri({
   display: "swap",
 });
 
+import { SITE_URL } from "@/lib/site";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Pondok Pesantren Daar el-Qolam",
   description:
     "Pondok Pesantren Daar el-Qolam, pesantren modern sejak 1968 di Tangerang, Banten.",
+  icons: {
+    icon: "/images/logo-daar-el-qolam.svg",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    url: SITE_URL,
+    siteName: "Pondok Pesantren Daar el-Qolam",
+    title: "Pondok Pesantren Daar el-Qolam",
+    description:
+      "Pondok Pesantren Daar el-Qolam, pesantren modern sejak 1968 di Jayanti, Tangerang, Banten.",
+    images: [
+      {
+        url: "/images/DJI_0866 (2)-2.webp",
+        width: 1920,
+        height: 1080,
+        alt: "Panorama Pondok Pesantren Daar el-Qolam",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pondok Pesantren Daar el-Qolam",
+    description:
+      "Pondok Pesantren Daar el-Qolam, pesantren modern sejak 1968 di Jayanti, Tangerang, Banten.",
+    images: ["/images/DJI_0866 (2)-2.webp"],
+  },
 };
 
 export default function RootLayout({
